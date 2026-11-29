@@ -18,7 +18,8 @@ module.exports = {
       JSON.parse(req.body.userUploadedBankStatementCSVFile)
       console.log(req.body.userUploadedAccountingSoftwareStatementCSVFile)
       console.log(req.body.userUploadedBankStatementCSVFile)
-
+      // parsed CSV files have arrived to backend as array of object transactions
+      // I need to sort the tranasactions into 
       await Post.create({ // using await because we need the URL from Cloudinary
         title: req.body.title,
         image: result.secure_url, // result came from cloudinary
