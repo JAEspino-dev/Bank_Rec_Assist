@@ -14,8 +14,10 @@ module.exports = {
   },
   createBankRecs: async (req, res) => {
     try {
-      // Upload image to cloudinary
-      const result = await cloudinary.uploader.upload(req.file.path); // cloudinary is a package. uploader is a method of that object.uploader is another method of the first uploader property
+      JSON.parse(req.body.userUploadedAccountingSoftwareStatementCSVFile)
+      JSON.parse(req.body.userUploadedBankStatementCSVFile)
+      console.log(req.body.userUploadedAccountingSoftwareStatementCSVFile)
+      console.log(req.body.userUploadedBankStatementCSVFile)
 
       await Post.create({ // using await because we need the URL from Cloudinary
         title: req.body.title,
@@ -25,7 +27,7 @@ module.exports = {
         likes: 0,
         user: req.user.id,
       });
-      console.log("Post has been added!");
+      console.log("BankRec has been added!");
       res.redirect("/profile");
     } catch (err) {
       console.log(err);

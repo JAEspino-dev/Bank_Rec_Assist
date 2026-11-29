@@ -4,28 +4,35 @@
       <div class="col-6">
         <div class="mt-5">
           <h2>Let's reconcile!</h2>
-          <div class="mb-3">
+
+          <!-- i want the parse to happen before the post, papaparse does it's thing on frontend and then it all gests shipped to backend with a POST request from frontend-->
+          <form action="/bankRec/sortLogic" method="POST">
+            <div class="mb-3">
               <label for="statementBeginningDate" class="form-label">Statement Beginning Date</label>
-              <input type="date" class="form-control" id="title" name="statementBeginningDate">
+              <input type="date" class="form-control" name="statementBeginningDate">
               <label for="statementEndingDate" class="form-label">Statement Ending Date</label>
-              <input type="date" class="form-control" id="title" name="statementEndingDate">
+              <input type="date" class="form-control" name="statementEndingDate">
             </div>
             <div class="mb-3">
               <label for="AcctSoftwareStatement" class="form-label">Accounting Software Exported Transactions</label>
-              <input type="file" class="form-control" name="AcctSoftwareStatement">
+              <input required type="file" class="form-control" name="AcctSoftwareStatement"
+                id="userUploadedAccountingSoftwareStatementCSVFile">
             </div>
             <div class="mb-3">
               <label for="BankStatement" class="form-label">Bank Statement</label>
-              <input type="file" class="form-control" id="userUploadedCSVFile" name="BankStatement" accept=".csv">
+              <input required type="file" class="form-control" id="userUploadedBankStatementCSVFile"
+                name="BankStatement" accept=".csv">
             </div>
-            <button id="csvParseInDOM">Sort Transactions</button>
-          <form action="/post/createPost" method="POST">
+            <!-- this is how I will send parsed CSV files to backend with the form submit/post request -->
+            <input type="hidden" name="userUploadedAccountingSoftwareStatementCSVFile"></input>
+            <input type="hidden" name="userUploadedBankStatementCSVFile"></input>
             <label for="dateTolerance">Possible match if dates are within
               <input type="number" id="dateTolerance" name="dateTolerance" value="5" min="1" max="31">
               days and amounts match</label>
             <!-- <input type="checkbox" id="ignoreSign" name="ignoreSign">
             <label for="ignoreSign">Ignore +/− sign when comparing amounts</label> -->
-            <button type="submit" class="btn btn-primary">Compare</button>
+
+            <button type="button" id="csvParseInDOM">Sort Transactions</button>
           </form>
         </div>
       </div>
