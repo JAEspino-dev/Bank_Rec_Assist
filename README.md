@@ -12,6 +12,13 @@ Use login details:
 Username: sample@sample.com     
 Password: SampleSample
 
+# 📋 How the app works
+User logs in
+User uploads month's bank statement csv, and month's accounting software exported transactions csv
+CSV files are parsed on frontend, packaged and sent to packend in form Post request
+Server hears POST request, normalizes data sets
+Matching logic is run, MongoDB Schema stores document containing matched tranasctions, 
+
 # ✨ Features
 Fully responsive design for desktop and mobile.         
 
