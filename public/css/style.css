@@ -29,13 +29,6 @@ body {
 /******************************************
 /* LAYOUT
 /*******************************************/
-header {
-
-}
-
-footer {
-
-}
 
 header{
   padding: 1rem 0;
@@ -82,9 +75,16 @@ header{
   margin-top: 0.5rem;
 }
 
+/* footer partial */
+footer {
+
+}
+
 /******************************************
 /* ADDITIONAL STYLES
 /*******************************************/
+
+
 /* @media screen and (max-width:600px){}
 h1{
   color:red;
