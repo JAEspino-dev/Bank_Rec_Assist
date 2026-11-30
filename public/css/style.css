@@ -1,0 +1,96 @@
+/* Box Model Hack */
+* {
+  box-sizing: border-box;
+}
+
+/* Clear fix hack */
+.clearfix:after {
+     content: ".";
+     display: block;
+     clear: both;
+     visibility: hidden;
+     line-height: 0;
+     height: 0;
+}
+
+.clear {
+	clear: both;
+}
+
+/******************************************
+/* BASE STYLES
+/*******************************************/
+
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  line-height: 1.5;
+}
+/******************************************
+/* LAYOUT
+/*******************************************/
+header {
+
+}
+
+footer {
+
+}
+
+header{
+  padding: 1rem 0;
+  border-bottom: 1px solid black;
+  background-color: white;
+}
+
+.appName {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+/* all 3 sections on profile.ejs have similar layout: */
+#upload,
+#transactionReview,
+#pastReconciliations {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+}
+
+/* Stack the upload form's labels and inputs */
+#upload form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#upload button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+/******************************************
+/* ADDITIONAL STYLES
+/*******************************************/
+/* @media screen and (max-width:600px){}
+h1{
+  color:red;
+}
+@media (max-width:968px){
+  h1{
+    color:purple;
+  }
+} */

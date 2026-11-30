@@ -14,9 +14,9 @@ upload.addEventListener('click', () => {
 
     // run papaparse to get parsed csv files: 
     Papa.parse(accountingSoftwareFile_input.files[0], {
-        download: true,
-        header: true,
-        skipEmptyLines: true,
+        header: true, // first row (date,description,checkNumber,amount) becomes the object keys
+        skipEmptyLines: 'greedy', // skips lines that are only spaces
+        dynamicTyping: false, // keep every value as a string: "-300.00" stays "-300.00"
         complete: function (results, file) {
             // I have a parsed csv file as an array of objects, I need to put it in a hidden elements on ejs page, to then submit with form
             document.querySelector('[name=userUploadedAccountingSoftwareStatementCSVFile]').value = JSON.stringify(results.data)
@@ -26,9 +26,9 @@ upload.addEventListener('click', () => {
         }
     })
     Papa.parse(bankStatementFile_input.files[0], {
-        download: true,
-        header: true,
-        skipEmptyLines: true,
+        header: true, // first row (date,description,checkNumber,amount) becomes the object keys
+        skipEmptyLines: 'greedy', // skips lines that are only spaces
+        dynamicTyping: false, // keep every value as a string: "-300.00" stays "-300.00"
         complete: function (results) {
             // I have a parsed csv file as an array of objects, I need to put it in a hidden elements on ejs page, to then submit with form
             document.querySelector('[name=userUploadedBankStatementCSVFile]').value = JSON.stringify(results.data)
@@ -41,7 +41,7 @@ upload.addEventListener('click', () => {
 })
 
 // .submit() performs same action that a button with type="submit" would do
-function submitFormToBackend(){
+function submitFormToBackend() {
     if (csvParseBankStatementFileCompleted === 1 && csvParseAccountingSoftwareCompleted === 1) {
         document.querySelector('form').submit()
     }

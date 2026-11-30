@@ -13,7 +13,7 @@ router.post("/sortLogic", bankRecController.createBankRecs);
 //Use forms for put / delete
 // app.use(methodOverride("_method"));
 
-router.put("/likePost/:id", bankRecController.updateBankRecs);
+router.put("/likePost/:id", bankRecController.updateBankRecDocument);
 
 router.delete("/deletePost/:id", bankRecController.deleteBankRecs);
 
