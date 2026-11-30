@@ -1,5 +1,4 @@
 const cloudinary = require("../middleware/cloudinary");
-const Comment = require("../models/Comment");
 const MonthReconciliation = require("../models/MonthReconciliation")
 
 module.exports = {
@@ -21,7 +20,8 @@ module.exports = {
       console.log(req.body.userUploadedAccountingSoftwareStatementCSVFile)
       console.log(req.body.userUploadedBankStatementCSVFile)
       // parsed CSV files have arrived to backend as array of object transactions
-      // I need to sort the transactions into 4 possibilities
+      // I need to sort the transactions into 4 possibilities:
+      
 
       // await MonthReconciliation.create({ // using await because we need the URL from Cloudinary
       //   title: req.body.title,

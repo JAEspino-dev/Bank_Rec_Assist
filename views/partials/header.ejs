@@ -19,6 +19,7 @@
     crossorigin="anonymous" />
   <link rel="stylesheet" href="/css/normalize.css" />
   <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/loginPage.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.js"
     integrity="sha512-eTtpXPqI7TtaOBjAdM4eLCy06Hxk+uL+ktiAx8WLjD2tX/FdY4YJawKYLFZtZST8OzUwNpysvBUiykGoOSrajw=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -26,11 +27,19 @@
 
 <body>
   <header>
-    <div class="container">
-      <!-- app name details -->
-      <div class="appName">
-        <h1><a href="/profile">Bank Rec Assist</a></h1>
-        <span>Bank Reconciliation Helper Tool</span>
+    <nav class="appName">
+      <div class="brand">
+        <h1>Bank Rec Assist</h1>
+        <p><a href="/profile">I want to Reconcile</a></p>
       </div>
-    </div>
+      <% if (typeof user !=='undefined' && user) { %>
+        <section class="userDetails">
+          <p>User Name: <%= user.userName %>
+          </p>
+          <p>Email: <%= user.email %>
+          </p>
+          <a href="/logout">Logout</a>
+        </section>
+        <% } %>
+    </nav>
   </header>

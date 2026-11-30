@@ -9,8 +9,8 @@ Attention Bookkeepers! Use this app for help with completing monthly reconciliat
 
 # 📋 How to use
 Use login details:   
-Username: sample@sample.com     
-Password: SampleSample
+Username: test@test.com     
+Password: test
 
 # 📋 How the app works
 User logs in

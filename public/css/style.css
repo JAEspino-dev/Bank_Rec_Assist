@@ -30,17 +30,22 @@ body {
 /* LAYOUT
 /*******************************************/
 
-header{
-  padding: 1rem 0;
-  border-bottom: 1px solid black;
-  background-color: white;
+header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #ccc;
 }
 
 .appName {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  margin: 0 auto;
+}
+
+.brand h1,
+.brand p,
+.userDetails p {
+  margin: 0;
 }
 
 .userDetails {
@@ -48,7 +53,6 @@ header{
   flex-direction: column;
   align-items: flex-end;
   gap: 0.25rem;
-  text-align: right;
 }
 
 /* all 3 sections on profile.ejs have similar layout: */
@@ -76,9 +80,9 @@ header{
 }
 
 /* footer partial */
-footer {
+/* footer {
 
-}
+} */
 
 /******************************************
 /* ADDITIONAL STYLES
