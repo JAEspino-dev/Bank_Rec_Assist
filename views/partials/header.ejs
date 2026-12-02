@@ -34,21 +34,55 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
-<body>
-  <header>
-    <nav class="appName">
-      <div class="brand">
-        <h1>Bank Rec Assist</h1>
-        <!-- <p><a href="/profile">I want to Reconcile</a></p> -->
-      </div>
-      <% if (typeof user !=='undefined' && user) { %>
-        <section class="userDetails">
-          <p>User Name: <%= user.userName %>
-          </p>
-          <p>Email: <%= user.email %>
-          </p>
-          <a href="/logout">Logout</a>
-        </section>
+
+<!-- https://adminlte.io/themes/v4/docs/getting-started.html -->
+ 
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <nav class="app-header navbar navbar-expand bg-body">
+      <div class="container-fluid">
+      <% if (typeof user !== 'undefined' && user) { %>
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item d-none d-md-block me-3 text-end small">
+              <div class="fw-semibold"><%= user.userName %></div>
+              <div class="text-body-secondary"><%= user.email %></div>
+            </li>
+            <li class="nav-item">
+              <a href="/logout" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </a>
+            </li>
+          </ul>
         <% } %>
+      </div>
     </nav>
-  </header>
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <div class="sidebar-brand">
+        <a href="#" class="brand-link">
+          <span class="brand-text fw-light">Bank Rec Assist</span>
+        </a>
+      </div>
+      <div class="sidebar-wrapper">
+        <nav class="mt-2" aria-label="Main navigation">
+          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
+            <li class="nav-item">
+              <a href="/profile" class="nav-link">
+                <i class="nav-icon bi bi-upload"></i>
+                <p>New Reconciliation</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/allSaveMonthsBankRecs" class="nav-link">
+                <i class="nav-icon bi bi-folder2-open"></i>
+                <p>Saved Reconciliations</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+

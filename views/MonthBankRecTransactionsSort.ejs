@@ -47,16 +47,17 @@
   <!-- ===== Notes ===== -->
    <form action="/bankRec/notesUpdate/<%= reconciliationId %>?_method=PUT" method="POST">
     <h3><label for="notes">Notes:</label></h3>
-    <textarea id="notes" name="notes" placeholder="<%= accountingUnmatchedTransactions[0].notes %>"></textarea>
+    <p><%= accountingUnmatchedTransactions[0].notes %></p>
+    <textarea id="notes" name="notes" placeholder="Enter New Note Here"></textarea>
     <button type="submit">Update Note</button>
 </form>
 <form action="/bankRec/deleteBankRec/<%= reconciliationId %>?_method=DELETE" method="POST">
               <button type="submit">Delete This Month's Bank Rec and Restart</button>
 </form>
 
-<p><a href="/allSaveMonthsBankRecs">Click here to see all saved bank recs</a></p>
+<!-- <p><a href="/allSaveMonthsBankRecs">Click here to see all saved bank recs</a></p> -->
 
-<p><a href="/profile">Start a new reconciliation</a></p>
+<!-- <p><a href="/profile">Start a new reconciliation</a></p> -->
 <!-- Save -->
   <!-- <form action="/bankRec/<%= reconciliationId %>/save" method="POST">
 
