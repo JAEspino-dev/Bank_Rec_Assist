@@ -1,0 +1,58 @@
+<%- include('partials/header') -%>
+
+<!-- try {
+        console.log('working')
+        let arrayToSendToFrontEnd = []
+        const uniqueTransactionsReconciliationID = await Transaction.distinct('reconciliationId');
+        console.log(uniqueTransactionsReconciliationID)
+      
+        for(const reconciliationId of uniqueTransactionsReconciliationID){
+          console.log(reconciliationId)
+          // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
+
+          const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
+          const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
+          const matchedTransactions = await Match.find({ reconciliationId, matched: true }).populate('accountingTransaction').populate('bankTransaction')
+          arrayToSendToFrontEnd.push({accountingUnmatchedTransactions,bankUnmatchedTransactions,matchedTransactions})
+          console.log(arrayToSendToFrontEnd)
+        }
+
+        // display the transactions via new EJS file
+      // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
+
+      // const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
+      // const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
+      // console.log(accountingUnmatchedTransactions)
+      // console.log('This should be matched below')
+      // const matchedTransactions = await Match.find({ reconciliationId, matched: true }).populate('accountingTransaction').populate('bankTransaction')
+      // console.log(matchedTransactions)
+      res.render("viewAllSavedBankRecs.ejs", { user: req.user, arrayToSendToFrontEnd });
+    }  -->
+
+<h2>Saved Bank Reconciliations</h2>
+
+<% if (arrayToSendToFrontEnd.length === 0) { %>
+  <p>No saved reconciliations yet.</p>
+<% } %>
+
+<ul>
+  <% for (let i = 0; i < arrayToSendToFrontEnd.length; i++) { %>
+    <% const rec = arrayToSendToFrontEnd[i]; %>
+    <li>
+      <h3>Reconciled Period: <%= rec.accountingUnmatchedTransactions[0].beginningStatementDate %> through <%= rec.accountingUnmatchedTransactions[0].endingStatementDate %></h3>
+
+      <p>Matched Transactions = <%= rec.matchedTransactions.length %></p>
+
+      <p>
+        Unmatched Transactions: Bank Statement = <%= rec.bankUnmatchedTransactions.length %>
+        <% if (rec.bankUnmatchedTransactions.length === 0) { %>(This is good!)<% } %>
+      </p>
+
+      <p>Unmatched Transactions: Accounting Software Exported Transactions = <%= rec.accountingUnmatchedTransactions.length %></p>
+      <p>Notes: <%= rec.accountingUnmatchedTransactions[0].notes %></p>
+      <a href="/bankRec/viewSavedBankRec/<%= rec.reconciliationId %>">View or Edit reconciliation</a>
+    </li>
+  <% } %>
+</ul>
+<p><a href="/profile">Start a new reconciliation</a></p>
+<%- include('partials/footer') -%>

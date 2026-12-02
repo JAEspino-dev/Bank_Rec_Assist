@@ -19,14 +19,6 @@ module.exports = {
       console.log(err);
     }
   },
-  getAllSavedMonthsRecs: async (req, res) => {
-    try {
-      const posts = await Post.find().sort({ createdAt: "desc" }).lean(); // just give me the raw object, that's what the .lean() does. All documents are objects. .lean() is mongoose
-      res.render("feed.ejs", { posts: posts });
-    } catch (err) {
-      console.log(err);
-    }
-  },
   getPost: async (req, res) => {
     try {
       const post = await Post.findById(req.params.id);

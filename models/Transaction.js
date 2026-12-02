@@ -1,6 +1,14 @@
 const mongoose = require("mongoose");
 
 const TransactionSchema = new mongoose.Schema({
+  beginningStatementDate: {
+    type: String,
+    required: true,
+  },
+  endingStatementDate: {
+    type: String,
+    required: true, 
+  },
   isBankTransaction: {
     type: Boolean, // true = from bank statement CSV, false = from accounting software CSV
     required: true,

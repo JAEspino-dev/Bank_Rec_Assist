@@ -3,7 +3,6 @@ const validator = require("validator");
 const User = require("../models/User");
 
 exports.getLogin = (req, res) => {
-  console.log(req)
   console.log('This prints because it does not need the user to be authenticated')
   if (req.user) {
     console.log("Hello, look at this below")
@@ -15,44 +14,115 @@ exports.getLogin = (req, res) => {
     console.log("Request Method:", req.method);
     return res.redirect("/profile");
   }
-console.log(req.user)
+
   res.render("login", {
-    title: "Login"
+    title: "Login",
   });
 };
 
 exports.postLogin = (req, res, next) => {
+  console.log("STEP 1: Login request received");
+
   const validationErrors = [];
+
   if (!validator.isEmail(req.body.email))
-    validationErrors.push({ msg: "Please enter a valid email address." });
+    validationErrors.push({
+      msg: "Please enter a valid email address."
+    });
+
   if (validator.isEmpty(req.body.password))
-    validationErrors.push({ msg: "Password cannot be blank." });
+    validationErrors.push({
+      msg: "Password cannot be blank."
+    });
 
   if (validationErrors.length) {
+    console.log("STEP 2: Validation failed");
+    console.log(validationErrors);
+
     req.flash("errors", validationErrors);
     return res.redirect("/login");
   }
+
+  console.log("STEP 2: Validation passed");
+
   req.body.email = validator.normalizeEmail(req.body.email, {
     gmail_remove_dots: false,
   });
 
+  console.log("STEP 3: Email normalized");
+
   passport.authenticate("local", (err, user, info) => {
+
+    console.log("STEP 4: Passport authentication completed");
+
     if (err) {
+      console.log("Passport error:", err);
       return next(err);
     }
+
     if (!user) {
+      console.log("STEP 5: Authentication failed");
+      console.log("Passport info:", info);
+
       req.flash("errors", info);
       return res.redirect("/login");
     }
+
+    console.log("STEP 5: Authentication successful");
+    console.log("User ID:", user._id);
+
     req.logIn(user, (err) => {
       if (err) {
+        console.log("Session login error:", err);
         return next(err);
       }
-      req.flash("success", { msg: "Success! You are logged in." });
+
+      console.log("STEP 6: User logged in");
+      console.log("Authenticated:", req.isAuthenticated());
+
+      req.flash("success", {
+        msg: "Success! You are logged in."
+      });
+
+      console.log("STEP 7: Redirecting user");
+
       res.redirect(req.session.returnTo || "/profile");
     });
   })(req, res, next);
 };
+
+// exports.postLogin = (req, res, next) => {
+//   const validationErrors = [];
+//   if (!validator.isEmail(req.body.email))
+//     validationErrors.push({ msg: "Please enter a valid email address." });
+//   if (validator.isEmpty(req.body.password))
+//     validationErrors.push({ msg: "Password cannot be blank." });
+
+//   if (validationErrors.length) {
+//     req.flash("errors", validationErrors);
+//     return res.redirect("/login");
+//   }
+//   req.body.email = validator.normalizeEmail(req.body.email, {
+//     gmail_remove_dots: false,
+//   });
+
+//   passport.authenticate("local", (err, user, info) => {
+//     if (err) {
+//       return next(err);
+//     }
+//     if (!user) {
+//       req.flash("errors", info);
+//       return res.redirect("/login");
+//     }
+//     req.logIn(user, (err) => {
+//       if (err) {
+//         return next(err);
+//       }
+//       req.flash("success", { msg: "Success! You are logged in." });
+//       res.redirect(req.session.returnTo || "/profile");
+//     });
+//   })(req, res, next);
+// };
 
 exports.logout = (req, res) => {
   req.logout(() => {
@@ -79,7 +149,7 @@ exports.postSignup = (req, res, next) => {
   const validationErrors = [];
   if (!validator.isEmail(req.body.email))
     validationErrors.push({ msg: "Please enter a valid email address." });
-  if (!validator.isLength(req.body.password, { min: 3 }))
+  if (!validator.isLength(req.body.password, { min: 8 }))
     validationErrors.push({
       msg: "Password must be at least 8 characters long",
     });

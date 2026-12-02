@@ -20,15 +20,24 @@ module.exports = {
     }
   },
 
-  // Open a saved reconciliation
-  // getBankRec: async (req, res) => {
-  //   try {
-  //     const savedBankRec = await loadReconciliation(req.params.id, req.user.id);
-  //     res.render("MonthBankRecTransactionsSort.ejs", { user: req.user, ...savedBankRec });
-  //   } catch (err) {
-  //     console.log(err);
-  //   }
-  // },
+  //Open a saved reconciliation
+  getBankRec: async (req, res) => {
+    try {
+      const reconciliationId = req.params.id
+      // display the transactions via new EJS file
+      // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
+
+      const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
+      const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
+      console.log(accountingUnmatchedTransactions)
+      console.log('This should be matched below')
+      const matchedTransactions = await Match.find({ reconciliationId, matched: true }).populate('accountingTransaction').populate('bankTransaction')
+      console.log(matchedTransactions)
+      res.render("MonthBankRecTransactionsSort.ejs", { user: req.user, accountingUnmatchedTransactions, bankUnmatchedTransactions, matchedTransactions, reconciliationId });
+    } catch (err) {
+      console.log(err);
+    }
+  },
 
   // Upload to mongoDB collections, individual documents for each transaction and matches
   createBankRecs: async (req, res) => {
@@ -36,6 +45,8 @@ module.exports = {
       // parsed CSV files as array of objects from papaparse in frontend
       const accountingCSVarrayOfObjects = JSON.parse(req.body.userUploadedAccountingSoftwareStatementCSVFile);
       const bankCSVarrayOfObjects = JSON.parse(req.body.userUploadedBankStatementCSVFile);
+      const beginningStatementDate = req.body.statementBeginningDate
+      const endingStatementDate = req.body.statementEndingDate
       // One id that ties every transaction and match from this csv file upload together
       const reconciliationId = new mongoose.Types.ObjectId();
 
@@ -47,7 +58,9 @@ module.exports = {
         _id: new mongoose.Types.ObjectId(),
         reconciliationId,
         user: req.user.id,
-        notes: 'Add a note'
+        notes: 'Add a note',
+        beginningStatementDate: beginningStatementDate,
+        endingStatementDate: endingStatementDate
       }));
 
       const bankTransactions = bankCSVarrayOfObjects.map((transactionObjectFromArrayOfObjects) => ({ // using an object literal here to create new objects that match transaction schema and will be store as a document in collection
@@ -56,7 +69,9 @@ module.exports = {
         _id: new mongoose.Types.ObjectId(),
         reconciliationId,
         user: req.user.id,
-        notes: 'Add a note'
+        notes: 'Add a note',
+        beginningStatementDate: beginningStatementDate,
+        endingStatementDate: endingStatementDate
       }));
 
       // Holds every pair we find, to save to the matches collection
@@ -189,21 +204,56 @@ module.exports = {
   // Delete a reconciliation: its transactions and its matches
   deleteBankRecs: async (req, res) => {
     try {
-      console.log(req.body)
+      // const reconciliationId = req.params.id 
+      // console.log(reconciliationId)
 
-      console.log(
-        req.body.transactionsThatNeedToBeUpdatedToMatched
-      )
       const getAllTheTransactionsFromBothMatchedAndTransactionCollectionsToDelete = { reconciliationId: req.params.id, user: req.user.id };
       // Model.deleteMany() deletes all documents from a MongoDB collection that match a given filter condition.
       // https://mongoosejs.com/docs/api/model.html#Model.deleteMany()
       await Match.deleteMany(getAllTheTransactionsFromBothMatchedAndTransactionCollectionsToDelete);
       await Transaction.deleteMany(getAllTheTransactionsFromBothMatchedAndTransactionCollectionsToDelete);
       console.log("Deleted Month's Reconciliation");
-      res.redirect("/bankRec");
+      res.redirect("/profile");
     } catch (err) {
       console.log(err);
-      res.redirect("/bankRec");
+      res.redirect("/profile");
     }
   },
+  getAllSavedMonthsRecs: async (req, res) => {
+      try {
+        console.log('working')
+        let arrayToSendToFrontEnd = []
+        const uniqueTransactionsReconciliationID = await Transaction.distinct('reconciliationId');
+        console.log(uniqueTransactionsReconciliationID)
+      
+        for(const reconciliationId of uniqueTransactionsReconciliationID){
+          console.log(reconciliationId)
+          // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
+
+          const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
+          const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
+          const matchedTransactions = await Match.find({ reconciliationId, matched: true }).populate('accountingTransaction').populate('bankTransaction')
+          console.log('This is where the accountingTransaction should appear:')
+          console.log(accountingUnmatchedTransactions)
+          // const beginningStatementDate = Transaction.find({ reconciliationId, matched: false, isBankTransaction: false })
+          // const endingStatemenetDate = 
+          // const notes = 
+          arrayToSendToFrontEnd.push({ reconciliationId, accountingUnmatchedTransactions, bankUnmatchedTransactions, matchedTransactions})
+          console.log(arrayToSendToFrontEnd)
+        }
+
+        // display the transactions via new EJS file
+      // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
+
+      // const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
+      // const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
+      // console.log(accountingUnmatchedTransactions)
+      // console.log('This should be matched below')
+      // const matchedTransactions = await Match.find({ reconciliationId, matched: true }).populate('accountingTransaction').populate('bankTransaction')
+      // console.log(matchedTransactions)
+      res.render("viewAllSavedBankRecs.ejs", { user: req.user, arrayToSendToFrontEnd });
+    } catch (err) {
+      console.log(err);
+    }
+    },
 };
