@@ -6,7 +6,7 @@ module.exports = {
 
   getProfile: async (req, res) => {
       try {
-        res.render("uploadStatementsAndSort.ejs");
+        res.render("uploadStatementsAndSort.ejs", {user: req.user});
       } catch (err) {
         console.log(err);
       }
