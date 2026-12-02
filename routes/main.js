@@ -8,7 +8,7 @@ const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
 //Main Routes - simplified for now
 router.get("/", homeController.getIndex);
-router.get("/profile", ensureAuth, postsController.getProfile); // ensureAuth, if logged in then run next function
+router.get("/profile", ensureAuth, bankRecController.getProfile); // ensureAuth, if logged in then run next function
 router.get("/feed", ensureAuth, postsController.getFeed);
 router.get("/allSaveMonthsBankRecs", ensureAuth, postsController.getAllSavedMonthsRecs);
 router.get("/login", authController.getLogin);

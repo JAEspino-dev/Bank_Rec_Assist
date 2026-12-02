@@ -1,0 +1,41 @@
+<%- include('partials/header') -%>
+
+  <section id="upload">
+    <h2>Let's reconcile!</h2>
+    <!-- i want the parse to happen before the post, papaparse does it's thing on frontend and then it all gests shipped to backend with a POST request from frontend-->
+    <form action="/bankRec/sortLogic" method="POST">
+      <label for="statementBeginningDate" class="form-label">Statement Beginning Date</label>
+      <input type="date" class="form-control" name="statementBeginningDate">
+      
+      <label for="statementEndingDate" class="form-label">Statement Ending Date</label>
+      <input type="date" class="form-control" name="statementEndingDate">
+
+      <label for="AcctSoftwareStatement" class="form-label">Accounting Software Exported Transactions</label>
+      <input required type="file" class="form-control" name="AcctSoftwareStatement"
+        id="userUploadedAccountingSoftwareStatementCSVFile">
+
+      <label for="BankStatement" class="form-label">Bank Statement</label>
+      <input required type="file" class="form-control" id="userUploadedBankStatementCSVFile" name="BankStatement"
+        accept=".csv">
+
+      <!-- this is how I will send parsed CSV files to backend with the form submit/post request -->
+      <input type="hidden" name="userUploadedAccountingSoftwareStatementCSVFile"></input>
+      <input type="hidden" name="userUploadedBankStatementCSVFile"></input>
+
+      <label for="dateTolerance">Possible match if dates are within
+      <input type="number" id="dateTolerance" name="dateTolerance" value="5" min="0" max="5">
+        days and amounts match</label>
+
+      <button type="button" id="csvParseInDOM">Sort Transactions</button>
+
+    </form>
+  </section>
+
+  <section id="pastReconciliations">
+    <h2>Past Reconciliations</h2>
+    <ul class="row list-unstyled">
+    </ul>
+    <a class="btn btn-primary" href="/allSaveMonthsBankRecs">See Past Month's Reconciliation Reports</a>
+  </section>
+
+<%- include('partials/footer') -%>

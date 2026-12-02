@@ -1,0 +1,63 @@
+<%- include('partials/header') -%>
+
+<!--        const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched:false, isBankTransaction:false });
+            const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched:false, isBankTransaction:true });
+            console.log(accountingUnmatchedTransactions)
+            console.log('This should be matched below')
+            const matchedTransactions = await Match.find({ reconciliationId, matched:true }).populate('accountingTransaction').populate('bankTransaction')
+            console.log(matchedTransactions)
+            res.render("MonthBankRecTransactionsSort.ejs", { user: req.user, accountingUnmatchedTransactions, bankUnmatchedTransactions, matchedTransactions });
+-->
+<section id="transactionReview">
+  <h2>Transaction Review</h2>
+
+  <!-- ===== Matched ===== -->
+  <h3>Matched Transactions = <%= matchedTransactions.length %></h3>
+  <p><span>Bank Statement Transactions: || </span><span>Accounting Software Exported Transactions:</span></p>
+  <% if (matchedTransactions.length === 0) { %>
+    <p>No matched transactions.</p>
+  <% } %>
+  <% matchedTransactions.forEach(m => { %>
+    <p>
+      <span>• <%= m.bankTransaction.date %> <%= m.bankTransaction.description %> <%= m.bankTransaction.checkNumber %> $<%= m.bankTransaction.amount %></span>
+      <span> || <%= m.accountingTransaction.date %> <%= m.accountingTransaction.description %> <%= m.accountingTransaction.checkNumber %> $<%= m.accountingTransaction.amount %></span>
+    </p>
+  <% }) %>
+
+  <!-- ===== Unmatched ===== -->
+  <h3>Unmatched Transactions</h3>
+
+  <h4>
+    Bank Statement = <%= bankUnmatchedTransactions.length %>
+    <% if (bankUnmatchedTransactions.length === 0) { %>(This is good!)<% } %>
+  </h4>
+  <% bankUnmatchedTransactions.forEach(t => { %>
+    <p><span>• <%= t.date %> <%= t.description %> <%= t.checkNumber %> $<%= t.amount %></span><input class="aBankStatmentUnmatchedTransaction" name="<%= t._id %>" type="checkbox"></p>
+  <% }) %>
+
+  <h4>Accounting Software Exported Transactions = <%= accountingUnmatchedTransactions.length %></h4>
+  <% accountingUnmatchedTransactions.forEach(t => { %>
+    <p><span>• <%= t.date %> <%= t.description %> <%= t.checkNumber %> $<%= t.amount %></span><input class="anAccountingSoftwareUnmatchedTransaction" name="<%= t._id %>" type="checkbox"></p>
+  <% }) %>
+
+  <form action="/bankRec/<%= reconciliationId %>/matchUpdate" method="POST">
+    <input type="hidden" name="transactionsThatNeedToBeUpdatedToMatched"></input>
+    <button id="updateToMatchedButton" type="submit">Update Transaction to Matched</button>
+  </form>
+  <!-- ===== Notes ===== -->
+   <form action="/bankRec/notesUpdate/<%= reconciliationId %>?_method=PUT" method="POST">
+    <h3><label for="notes">Notes:</label></h3>
+    <textarea id="notes" name="notes" placeholder="<%= accountingUnmatchedTransactions[0].notes %>"></textarea>
+    <button type="submit">Update Note</button>
+</form>
+
+<p><a href="/"
+<!-- Save -->
+  <!-- <form action="/bankRec/<%= reconciliationId %>/save" method="POST">
+
+    <button type="submit">Save Reconciliation</button>
+  </form>
+</section> -->
+
+
+<%- include('partials/footer') -%>

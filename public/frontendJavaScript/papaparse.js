@@ -1,3 +1,5 @@
+// this contains papaParse function, and MonthBankRecTransactionsSort.ejs functions
+
 // this is how I will locally parse csv files before sending to backend
 const accountingSoftwareFile_input = document.getElementById('userUploadedAccountingSoftwareStatementCSVFile')
 const bankStatementFile_input = document.getElementById('userUploadedBankStatementCSVFile')
@@ -8,7 +10,7 @@ let csvParseBankStatementFileCompleted = 0
 
 // storing button element in variable
 const upload = document.getElementById('csvParseInDOM')
-
+if(upload){
 upload.addEventListener('click', () => {
     console.log('Sort Transactions button has been clicked')
 
@@ -39,6 +41,7 @@ upload.addEventListener('click', () => {
     })
 
 })
+}
 
 // .submit() performs same action that a button with type="submit" would do
 function submitFormToBackend() {
@@ -68,98 +71,33 @@ function submitFormToBackend() {
 //     })
 // }
 
-// now I have 2 CSV files, I need to create 1 collection with both sets of csv files data: 
-//
-// matched transactions,
-// bank statement unmatched transactions,
-// accounting software unmatched transactions,
-// bank_statement and accounting_software possible matched tranasctions (amount matched, but date is off by tolerance set)
+// transactionsThatNeedToBeUpdatedToMatched
 
-// Work with Mentor:
-/*
-// this is how I will locally parse csv files before sending to backend
-const accountingSoftwareFile_inp = document.getElementById('userUploadedAccountingSoftwareStatementCSVFile')
-const bankStatementFile_inp = document.getElementById('userUploadedBankStatementCSVFile')
-// date tolerance from user input:
-const dateTolerance = document.getElementById('dateTolerance')
+// storing button element in variable
+const updateToMatchedButton = document.getElementById('updateToMatchedButton')
+if(updateToMatchedButton){
+updateToMatchedButton.addEventListener('click', (e) => {
+    // every checked box with this class → an array of their name attributes (the transaction _ids)
+    const bankStatmentTransactionManuallySelected = [...document.querySelectorAll('.aBankStatmentUnmatchedTransaction:checked')].map(checkbox => checkbox.name)
+    const accountingSoftwareTransactionManuallySelected = [...document.querySelectorAll('.anAccountingSoftwareUnmatchedTransaction:checked')].map(checkbox => checkbox.name)
 
-const upload = document.getElementById('csvParseInDOM')
+    console.log(bankStatmentTransactionManuallySelected, accountingSoftwareTransactionManuallySelected)
 
-upload.addEventListener('click', async () => {
-    console.log('hello')
-    console.log(accountingSoftwareFile_inp)
-    console.log(bankStatementFile_inp)
-    // store date tolerance for backend use: 
-    console.log(dateTolerance.value)
+    // need at least one from each side to make a match
+    if (bankStatmentTransactionManuallySelected.length === 0 || accountingSoftwareTransactionManuallySelected.length === 0) {
+        e.preventDefault() // stop the form from submitting
+        alert('Select at least one bank transaction and one accounting transaction.')
+        return
+    }
 
-    // run papaparse to get parsed csv files: 
+    // put both lists in the hidden input so they go to the backend with the form
+    document.querySelector('[name=transactionsThatNeedToBeUpdatedToMatched]').value = JSON.stringify({ bankStatmentTransactionManuallySelected: bankStatmentTransactionManuallySelected, accountingSoftwareTransactionManuallySelected: accountingSoftwareTransactionManuallySelected })
 
-    // I have 2 csv files, need to put in hidden elements on ejs page, to then submit with form
-    // let parsedAccountingSoftwareFileObject = await PapaParse(accountingSoftwareFile_inp, '[name=userUploadedAccountingSoftwareStatementCSVFile]')
-    // let parsedBankStatementFileObject = await PapaParse(bankStatementFile_inp, '[name=userUploadedBankStatementCSVFile]')
-    // console.log('Are these the undefined?')
-    // console.log(parsedAccountingSoftwareFileObject)
-    // console.log(parsedBankStatementFileObject)
-
-    Papa.parse(accountingSoftwareFile_inp.files[0], {
-        download: true,
-        header:true,
-        skipEmptyLines:true,
-        complete: function(results){
-            document.querySelector('[name=userUploadedAccountingSoftwareStatementCSVFile]').value = JSON.stringify(results.data) 
-            Papa.parse(bankStatementFile_inp.files[0], {
-                download: true,
-                header:true,
-                skipEmptyLines:true,
-                complete: function(results){
-                document.querySelector('[name=userUploadedBankStatementCSVFile]').value = JSON.stringify(results.data) 
-                document.querySelector('form').submit()
-            }
-        })
-        }
-    })
-
-    // now I have 2 CSV files, I need to create 1 collection with both sets of csv files data: 
-    // matched transactions,
-    // bank statement unmatched transactions, 
-    // accounting software unmatched transactions, 
-    // bank_statement and accounting_software possible matched tranasctions (amount matched, but date is off by tolerance set)
-
-    // .submit() performs same action that a button with type="submit" would do
-
-
-    // at this point post request is submitted
+    console.log(
+        document.querySelector(
+            '[name=transactionsThatNeedToBeUpdatedToMatched]'
+        ).value
+    )
+    // document.querySelector('form').submit()
 })
-
-// async function loadUser(id) {
-//   try {
-//     const response = await fetch(`/api/users/${id}`);
-//     const data = await response.json();
-//     return data;
-//   } catch (error) {
-//     console.error("Failed to load user:", error);
-//   }
-// }
-
-// papa parse function: 
-// reviewed this video to learn how to use npm package papaparse(local file): https://www.youtube.com/watch?v=s2PKu_HvIHU 
-// https://www.npmjs.com/package/papaparse , Documentation: https://www.papaparse.com/docs
-// async function PapaParse(file_inp, selector) {
-//     let arrayObj = []
-//     await Papa.parse(file_inp.files[0], {
-//         download: true,
-//         header:true,
-//         skipEmptyLines:true,
-//         complete: function(results){
-//             arrayObj = results.data;
-//             console.log(arrayObj)
-//             document.querySelector(selector).value = JSON.stringify(arrayObj)
-//             console.log('This is the array that will be sent with JSON ')
-//             console.log(document.querySelector(selector).value)
-//              console.log(JSON.stringify(arrayObj))
-             
-//         }
-//     })
-// }
-
-*/
+}
