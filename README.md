@@ -5,7 +5,7 @@ Attention Bookkeepers! Use this app for help with completing monthly reconciliat
 [Check out the Site!](https://bank-rec-assist.onrender.com/)
 
 # 📷 Images
-<img width="1438" height="1176" alt="Screenshot 2026-10-04 at 5 37 53 PM" src="./public/imgs/ProjectScreenshot.png" />
+<img width="1438" height="1176" alt="Screenshot 2026-10-04 at 5 37 53 PM" src="./public/imgs/Screenshot.png" />
 
 # 📋 How to use
 Use login details:   
