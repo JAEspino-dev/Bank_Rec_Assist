@@ -33,7 +33,7 @@ const TransactionSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
-  possibleMatch: {
+  possibleMatch: { // this is a future feature, not yet live
     type: Boolean,
     default: false,
   },

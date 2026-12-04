@@ -81,13 +81,13 @@ module.exports = {
       for (const oneAccountingTransaction of accountingTransactions) {
         for (const oneBankTransaction of bankTransactions) {
           // skip bank transactions already paired with something
-          if (oneBankTransaction.matched) continue;
+          if (oneBankTransaction.matched) continue; // if matched property is true, then skip
           if (oneAccountingTransaction.date === oneBankTransaction.date && oneAccountingTransaction.amount === oneBankTransaction.amount) {
             // have both get flagged
             oneAccountingTransaction.matched = true;
             oneBankTransaction.matched = true;
 
-            // record the pair
+            // record the pair, push into array, this will then be uploaded to mongoDB. Each pair is a document
             matches.push({
               bankTransaction: oneBankTransaction._id,
               accountingTransaction: oneAccountingTransaction._id,
@@ -108,12 +108,13 @@ module.exports = {
       // after the loop, the matched property is set, save the documents
       // Model.insertMany() inserts an array of documents in a single bulk operation
       // https://mongoosejs.com/docs/api/model.html#Model.insertMany()
+      // The two arrays are spread into one combined array and saved in collection Transaction
       await Transaction.insertMany([...accountingTransactions, ...bankTransactions]);
       await Match.insertMany(matches);
       console.log("Transactions and matches saved!");
 
       // display the transactions via new EJS file
-      // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
+      // need to get 2 types of document transactions from transactions collection, and 1 type of document from match collection 
 
       const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
       const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
@@ -153,6 +154,7 @@ module.exports = {
 
     // record the pair in the matches collection, same shape as createBankRecs
     // Model.create() saves one new document
+    // saving to the collection using the schema:
     await Match.create({
       bankTransaction: oneBankTransactionId,
       accountingTransaction: oneAccountingTransactionId,
