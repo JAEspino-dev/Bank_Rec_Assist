@@ -1,6 +1,6 @@
 <%- include('partials/header') -%>
 
-<!-- try {
+  <!-- try {
         console.log('working')
         let arrayToSendToFrontEnd = []
         const uniqueTransactionsReconciliationID = await Transaction.distinct('reconciliationId');
@@ -29,30 +29,55 @@
       res.render("viewAllSavedBankRecs.ejs", { user: req.user, arrayToSendToFrontEnd });
     }  -->
 
-<h2>Saved Bank Reconciliations</h2>
+  <main class="app-main">
+    <div class="app-content-header">
+      <div class="container-fluid">
+        <h3 class="mb-0">Saved Bank Reconciliations</h3>
+      </div>
+    </div>
+    <div class="app-content">
+      <div class="container-fluid">
+        <% if (arrayToSendToFrontEnd.length===0) { %>
+          <p>No saved reconciliations yet.</p>
+          <% } %>
+            <% for (let i=0; i < arrayToSendToFrontEnd.length; i++) { %>
+              <div class="card mb-3">
+                <% const rec=arrayToSendToFrontEnd[i]; %>
+                  <div class="card-header">
+                    <h5 class="card-title">Reconciled Period: <%=
+                        rec.accountingUnmatchedTransactions[0].beginningStatementDate %> through <%=
+                          rec.accountingUnmatchedTransactions[0].endingStatementDate %>
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div>
+                      <p>Matched Transactions = <%= rec.matchedTransactions.length %>
+                      </p>
 
-<% if (arrayToSendToFrontEnd.length === 0) { %>
-  <p>No saved reconciliations yet.</p>
-<% } %>
+                      <p>
+                        Unmatched Transactions: Bank Statement = <%= rec.bankUnmatchedTransactions.length %>
+                          <% if (rec.bankUnmatchedTransactions.length===0) { %>(This is good!)<% } %>
+                      </p>
 
-<ul>
-  <% for (let i = 0; i < arrayToSendToFrontEnd.length; i++) { %>
-    <% const rec = arrayToSendToFrontEnd[i]; %>
-    <li>
-      <h3>Reconciled Period: <%= rec.accountingUnmatchedTransactions[0].beginningStatementDate %> through <%= rec.accountingUnmatchedTransactions[0].endingStatementDate %></h3>
-
-      <p>Matched Transactions = <%= rec.matchedTransactions.length %></p>
-
-      <p>
-        Unmatched Transactions: Bank Statement = <%= rec.bankUnmatchedTransactions.length %>
-        <% if (rec.bankUnmatchedTransactions.length === 0) { %>(This is good!)<% } %>
-      </p>
-
-      <p>Unmatched Transactions: Accounting Software Exported Transactions = <%= rec.accountingUnmatchedTransactions.length %></p>
-      <p>Notes: <%= rec.accountingUnmatchedTransactions[0].notes %></p>
-      <a href="/bankRec/viewSavedBankRec/<%= rec.reconciliationId %>">View or Edit reconciliation</a>
-    </li>
-  <% } %>
-</ul>
-<!-- <p><a href="/profile">Start a new reconciliation</a></p> -->
-<%- include('partials/footer') -%>
+                      <p>Unmatched Transactions: Accounting Software Exported Transactions = <%=
+                          rec.accountingUnmatchedTransactions.length %>
+                      </p>
+                      <p>Notes: <%= rec.accountingUnmatchedTransactions[0].notes %>
+                      </p>
+                      <a href="/bankRec/viewSavedBankRec/<%= rec.reconciliationId %>" class="btn btn-secondary">View or
+                        Edit reconciliation</a>
+                    </div>
+                    <div>
+                      <form action="/bankRec/deleteBankRec/<%= rec.reconciliationId %>?_method=DELETE" method="POST">
+                        <button type="submit" class="mt-3 btn btn-danger">Delete This Month's Bank Rec and
+                          Restart</button>
+                      </form>
+                    </div>
+                  </div>
+              </div>
+              <% } %>
+      </div>
+    </div>
+  </main>
+  <!-- <p><a href="/profile">Start a new reconciliation</a></p> -->
+  <%- include('partials/footer') -%>

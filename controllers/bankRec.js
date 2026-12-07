@@ -243,16 +243,6 @@ module.exports = {
           arrayToSendToFrontEnd.push({ reconciliationId, accountingUnmatchedTransactions, bankUnmatchedTransactions, matchedTransactions})
           console.log(arrayToSendToFrontEnd)
         }
-
-        // display the transactions via new EJS file
-      // need to get 2 types of transactions from transactions collection, and 1 type of document from match collection 
-
-      // const accountingUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: false });
-      // const bankUnmatchedTransactions = await Transaction.find({ reconciliationId, matched: false, isBankTransaction: true });
-      // console.log(accountingUnmatchedTransactions)
-      // console.log('This should be matched below')
-      // const matchedTransactions = await Match.find({ reconciliationId, matched: true }).populate('accountingTransaction').populate('bankTransaction')
-      // console.log(matchedTransactions)
       res.render("viewAllSavedBankRecs.ejs", { user: req.user, arrayToSendToFrontEnd });
     } catch (err) {
       console.log(err);
