@@ -10,8 +10,8 @@ Attention bookkeepers! Upload your bank statement and your accounting software e
 # 📋 How to use
 Log in with the demo account:
 
-- **Email:** test@test.com
-- **Password:** test
+- **Email:** sample@sample.com
+- **Password:** SampleSample
 
 Then:
 

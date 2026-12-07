@@ -10,6 +10,8 @@ const connectDB = async () => {
     });
 
     console.log(`MongoDB Connected: ${conn.connection.host}`);
+    console.log("MongoDB URI loaded:", !!process.env.MONGODB_URI);
+    console.log(process.env.MONGODB_URI);
   } catch (err) {
     console.error(err);
     process.exit(1);
