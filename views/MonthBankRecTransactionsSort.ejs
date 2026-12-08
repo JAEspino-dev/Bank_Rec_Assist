@@ -39,7 +39,7 @@
         </table>
 
         <!-- Unmatched Transactions-->
-        <h3>Unmatched Transactions</h3>
+        <h3 class="mt-3">Unmatched Transactions</h3>
         <div class="d-flex justify-content-between align-items-center gap-4">
           <table>
             <tr>
@@ -88,23 +88,23 @@
         </div>
 
         <!-- Notes -->
-        <h3>Reconciliation Notes</h3>
+        <h3 class="mt-3">Reconciliation Notes</h3>
         <div class="d-flex justify-content-between align-items-center gap-4" mt-3>
           <div>
-            <p>Outstanding transactions explanation</p>
+            <!-- <p>Outstanding transactions explanation</p> -->
             <p>
               <%= accountingUnmatchedTransactions[0].notes %>
             </p>
           </div>
-          <form action="/bankRec/notesUpdate/<%= reconciliationId %>?_method=PUT" method="POST">
-            <textarea id="notes" name="notes" placeholder="Enter or Update Note"></textarea>
+          <form action="/bankRec/notesUpdate/<%= reconciliationId %>?_method=PUT" method="POST" class="d-flex justify-content-center align-items-center gap-4" mt-3>
+            <textarea id="notes" name="notes" placeholder="Enter or Update Note" class="form-control"></textarea>
             <button type="submit" class="btn btn-secondary">Update Note</button>
           </form>
         </div>
 
-        <!-- delete button -->
+        <!-- Delete button -->
         <form action="/bankRec/deleteBankRec/<%= reconciliationId %>?_method=DELETE" method="POST"
-          class="d-flex justify-content-center">
+          class="d-flex flex-column align-items-center">
 
           <button type="submit" class="mt-3 btn btn-danger">Delete This Month's Bank Rec and Restart</button>
         </form>
