@@ -9,9 +9,8 @@ const flash = require("express-flash"); // the error message the flashes when pe
 const logger = require("morgan"); // the logger in the terminal
 const connectDB = require("./config/database");
 const mainRoutes = require("./routes/main");
-const postRoutes = require("./routes/posts"); // this is requiring a file "posts" in the "routes" folder
-const commentRoutes = require("./routes/comment");
-const bankRecRoutes = require("./routes/bankRec");
+
+const bankRecRoutes = require("./routes/bankRec");// this is requiring a file "bankRec" in the "routes" folder
 
 //Use .env file in config folder
 require("dotenv").config({ path: "./config/.env" }); // we need to tell express to do this
@@ -58,8 +57,6 @@ app.use(flash());
 
 //Setup Routes For Which The Server Is Listening
 app.use("/", mainRoutes);
-app.use("/post", postRoutes);
-app.use("/comment", commentRoutes);
 app.use("/bankRec", bankRecRoutes);
 
 //Server Running
