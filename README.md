@@ -42,7 +42,7 @@ Fully responsive design for desktop and mobile.
 - **Papa Parse**: CSV parsing in the browser
 - **Node.js & Express**: server and routing
 - **MongoDB & Mongoose**: database, schemas, and references between collections
-- **method-override**: PUT and DELETE requests from HTML forms
+- **Method-override**: PUT and DELETE requests from HTML forms
 - **Render**: deployment
 
 # 🚀 Coming Soon
