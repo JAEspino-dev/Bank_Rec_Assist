@@ -1,5 +1,5 @@
 {
-  "name": "Bank Rec Assist",
+  "name": "bank-rec-assist",
   "version": "1.0.0",
   "description": "Fullstack Reconciliation Assist App",
   "main": "server.js",
